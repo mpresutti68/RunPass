@@ -1019,6 +1019,7 @@ namespace RunPass
 
             MyLog.Debug("OpsMiCancelledVoidEvent");
             if (args.VoidReason == Micros.PosCore.Extensibility.Ops.OpsVoidReason.CancelTransaction) return EventProcessingInstruction.Continue; // Se è una trasaction cancel esco
+            if (args.VoidReason == Micros.PosCore.Extensibility.Ops.OpsVoidReason.VoidCheck) return EventProcessingInstruction.Continue;
 
             var rigaTrovata = OpsContext.CheckDetail.FirstOrDefault(r => r.DetailLink == args.VoidDetailLink);
             if (rigaTrovata == null) return EventProcessingInstruction.Continue;
@@ -1271,7 +1272,7 @@ namespace RunPass
             return payload.ToArray();
         }
 
-        public static Dictionary<int, Dictionary<int, List<MenuItemPrint>>> RaggruppaPerOdPoiCorsa(
+        public static Dictionary<int, Dictionary<int, List<MenuItemPrint>>> RaggruppaArticoliComanda(
                 IEnumerable<MenuItemPrint> items)
         {
             var risultato = new Dictionary<int, Dictionary<int, List<MenuItemPrint>>>();
@@ -1984,7 +1985,7 @@ namespace RunPass
                     listaArticoli.Add(articolo);
                 }
             }            
-            return RaggruppaPerOdPoiCorsa(listaArticoli);
+            return RaggruppaArticoliComanda(listaArticoli);
         }
 
         private EventProcessingInstruction GestSignIn(object sender, OpsSignInPreviewEventArgs args)
@@ -2536,6 +2537,7 @@ namespace RunPass
 
             } 
         }
+
         public void CambiaStatoArticolo(int chkdet)
         {
             OpsCommand ItemSelected = new OpsCommand(OpsCommandType.DetailSelected)
@@ -2567,13 +2569,21 @@ namespace RunPass
             }
         }
 
-        
+        private void VerificaParametriDett()
+        {
+            var allItems = DataStore.ReadMenuItemMasterByNum(Convert.ToInt32(_config.Marciato));
 
-       
+            //MI Class Marcia
+
+        }
 
 
 
-        
+
+
+
+
+
 
         public class ApplicationFactory : IExtensibilityAssemblyFactory
         {

@@ -226,10 +226,12 @@ namespace RunPass
 
         }
 
-
         [ExtensibilityMethod]
         public void CancelCheck()
         {
+            if (!VerExtension()) return;
+            if (!VerCourseMng()) return;
+
             OpsContext.Check.ExtensibilityDetail.RemoveAll(this.ApplicationName);
             OpsCommand cmdVoidCeck = new OpsCommand(OpsCommandType.VoidCheck);
             OpsContext.ProcessCommand(cmdVoidCeck);
@@ -238,9 +240,21 @@ namespace RunPass
         [ExtensibilityMethod]
         public void SplitCheck()
         {
+            if (!VerExtension()) return;
+            if (!VerCourseMng()) return;
+
             OpsContext.Check.ExtensibilityDetail.RemoveAll(this.ApplicationName);
             OpsCommand cmdVoidCeck = new OpsCommand(OpsCommandType.SplitCheck);
             OpsContext.ProcessCommand(cmdVoidCeck);
+        }
+
+        [ExtensibilityMethod]
+        public void VerificaParametri()
+        {
+            if (!VerExtension()) return;
+            if (!VerCourseMng()) return;
+
+            VerificaParametriDett();
         }
     }
 }

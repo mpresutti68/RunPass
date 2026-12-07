@@ -34,6 +34,7 @@ namespace RunPass
             this.OpsCustomOrderDeviceEventArgs += GestOpsCustomOrderDeviceEventArgs;
             this.OpsInitEvent += GestInitEvent;
             this.OpsMiVoidPreviewEvent += GestVoidItem;
+            this.OpsFinalTenderEvent += GestFinalTender;
             this.OpsChangeServingPeriodEvent += GestChangeServingPeriodEvent;
         }
 
@@ -98,6 +99,16 @@ namespace RunPass
                 MyLog.Debug("FC567713 - Gestione Sequenziale non Attiva");
             }
             return _config.SequenceMode != 0;
+        }
+
+        private EventProcessingInstruction GestFinalTender(object sender, OpsTmedEventArgs args)
+        {
+            if (!VerExtension()) return EventProcessingInstruction.Continue;
+            if (!VerCourseMng()) return EventProcessingInstruction.Continue;
+
+            MyLog.Debug("OpsFinalTenderEvent");
+            EseguiSalvaCheck(0);
+            return EventProcessingInstruction.Continue;
         }
 
         private EventProcessingInstruction GestChangeServingPeriodEvent(object sender, OpsChangeServingPeriodEventArgs args)
@@ -910,11 +921,14 @@ namespace RunPass
             else
                 StampaComande();
 
-            var chiudiConto = new OpsCommand(OpsCommandType.TenderMedia)
+            if (tenderMediaNumber != 0)
             {
-                Number = tenderMediaNumber
-            };
-            OpsContext.ProcessCommand(chiudiConto);
+                var chiudiConto = new OpsCommand(OpsCommandType.TenderMedia)
+                {
+                    Number = tenderMediaNumber
+                };
+                OpsContext.ProcessCommand(chiudiConto);
+            }
         }
 
         private void VerificaParametriDett()

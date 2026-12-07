@@ -11,6 +11,7 @@ namespace RunPass
         public List<int> RvcMenu { get; set; } = new List<int>();
         public List<long> CambioCorsa { get; set; } = new List<long>();
         public long TM_SendOrder { get; set; }
+        public long TM_SendOrderNoClose { get; set; }
         public int SubLevelNoPrice { get; set; } = 8;
         public List<long> Suite { get; set; } = new List<long>();
         public int VisualizzaMarciato { get; set; }

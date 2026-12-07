@@ -212,18 +212,17 @@ namespace RunPass
             MyLog.Debug("SalvaCheck");
             if (!VerCourseMng()) return;
 
-            AggiornaHold();
+            EseguiSalvaCheck(_config.TM_SendOrder);
+        }
 
-            if (_config.Testmode == 1)
-                MyLog.Debug("Test Mode no stampa");
-            else
-                StampaComande();
-            OpsCommand chiudiConto = new OpsCommand(OpsCommandType.TenderMedia)
-            {
-                Number = _config.TM_SendOrder
-            };
-            OpsContext.ProcessCommand(chiudiConto);
+        [ExtensibilityMethod]
+        public void SalvaCheckNoClose()
+        {
+            if (!VerExtension()) return;
+            MyLog.Debug("SalvaCheckNoClose");
+            if (!VerCourseMng()) return;
 
+            EseguiSalvaCheck(_config.TM_SendOrderNoClose);
         }
 
         [ExtensibilityMethod]

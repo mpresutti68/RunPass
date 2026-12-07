@@ -901,6 +901,22 @@ namespace RunPass
             }
         }
 
+        private void EseguiSalvaCheck(long tenderMediaNumber)
+        {
+            AggiornaHold();
+
+            if (_config.Testmode == 1)
+                MyLog.Debug("Test Mode no stampa");
+            else
+                StampaComande();
+
+            var chiudiConto = new OpsCommand(OpsCommandType.TenderMedia)
+            {
+                Number = tenderMediaNumber
+            };
+            OpsContext.ProcessCommand(chiudiConto);
+        }
+
         private void VerificaParametriDett()
         {
             _ = DataStore.ReadMenuItemMasterByNum(Convert.ToInt32(_config.Marciato));

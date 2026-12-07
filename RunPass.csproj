@@ -145,6 +145,17 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Config\MyConfig.cs" />
+    <Compile Include="Core\Ambiente.cs" />
+    <Compile Include="Core\MyLog.cs" />
+    <Compile Include="Core\RunPassLogic.cs" />
+    <Compile Include="Domain\GestioneCorse.cs" />
+    <Compile Include="Models\MenuModels.cs" />
+    <Compile Include="Models\PrintModels.cs" />
+    <Compile Include="Printing\ComandaFormatter.cs" />
+    <Compile Include="Printing\EscPos.cs" />
+    <Compile Include="Printing\OrderDeviceCache.cs" />
+    <Compile Include="Printing\TcpPrinterService.cs" />
     <Compile Include="RunPass.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Properties\Resources.Designer.cs" />

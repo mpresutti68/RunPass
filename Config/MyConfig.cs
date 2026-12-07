@@ -19,6 +19,7 @@ namespace RunPass
         public int ChiudiContoDopoMarcia { get; set; } = 0;
         public int VerbosityDisplay { get; set; } = 0;
         public int VerbosityLog { get; set; }
+        public int DaysLog { get; set; } = 30;
         public int CorsaIniziale { get; set; } = 1;
         public int CorsaLimite { get; set; } = 5;
         public long OverPrintClass { get; set; }

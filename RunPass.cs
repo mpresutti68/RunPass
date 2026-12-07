@@ -163,6 +163,7 @@ namespace RunPass
                 string json = DataStore.ReadExtensionApplicationContentTextByNameKey(OpsContext.RvcID, ApplicationName, "Config");
                 _config = JsonConvert.DeserializeObject<MyConfig>(json);
                 MyLog.UpdateVerbosity(_config.VerbosityLog);
+                MyLog.PurgeOldLogs(_config.DaysLog);
             }
 
             _codificaStampante = Encoding.GetEncoding(_config.CodificaStampante);

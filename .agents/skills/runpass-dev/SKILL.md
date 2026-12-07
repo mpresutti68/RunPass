@@ -18,7 +18,7 @@ RunPass (`EnhancedCourseManagement`) is a `.NET Framework 4.7.2` class library e
 - **Configuration**: [Config/MyConfig.cs](../../Config/MyConfig.cs) (deserialized from Simphony DataStore JSON key `"Config"`).
 - **Core**:
   - [Core/RunPassLogic.cs](../../Core/RunPassLogic.cs): `IDisposable` P/Invoke wrapper around `RunPassLogic.dll` (license check & course sequencing).
-  - [Core/MyLog.cs](../../Core/MyLog.cs): thread-safe file logger (`Logs\CustomExtension\RunPassExt_yyyyMMdd.log`).
+  - [Core/MyLog.cs](../../Core/MyLog.cs): thread-safe file logger (`C:\Micros\Simphony\WebServer\wwwroot\EGateway\Handlers\ExtensionsLog\RunPass\RunPassExt_yyyyMMdd.log`).
   - [Core/Ambiente.cs](../../Core/Ambiente.cs): runtime state flags (`Ee`, `Ce`, `Me`, `ActualRvc`).
 - **Domain & Models**:
   - [Domain/GestioneCorse.cs](../../Domain/GestioneCorse.cs): course state machine persisted on check via `ExtensibilityDataInfo` (`"Titolo"`).

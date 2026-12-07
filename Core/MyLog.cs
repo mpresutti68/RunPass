@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using System.IO;
 using System.Text;
 
@@ -14,8 +15,7 @@ namespace RunPass
         {
             try
             {
-                string baseDir = AppDomain.CurrentDomain.BaseDirectory;
-                _logFolderPath = Path.Combine(baseDir, "Logs", "CustomExtension");
+                _logFolderPath = @"C:\Micros\Simphony\WebServer\wwwroot\EGateway\Handlers\ExtensionsLog\RunPass";
 
                 if (!Directory.Exists(_logFolderPath))
                 {
@@ -40,6 +40,44 @@ namespace RunPass
         public static void UpdateVerbosity(int ver)
         {
             _verbosity = ver;
+        }
+
+        public static void PurgeOldLogs(int daysToKeep)
+        {
+            if (daysToKeep <= 0 || !Directory.Exists(_logFolderPath)) return;
+
+            try
+            {
+                DateTime cutoff = DateTime.Today.AddDays(-daysToKeep);
+                string[] files = Directory.GetFiles(_logFolderPath, "RunPassExt_*.log");
+
+                lock (_lock)
+                {
+                    foreach (string file in files)
+                    {
+                        string name = Path.GetFileNameWithoutExtension(file);
+                        string datePart = name.Length >= 19 ? name.Substring("RunPassExt_".Length, 8) : string.Empty;
+
+                        DateTime fileDate = DateTime.TryParseExact(
+                            datePart,
+                            "yyyyMMdd",
+                            CultureInfo.InvariantCulture,
+                            DateTimeStyles.None,
+                            out DateTime parsedDate)
+                            ? parsedDate
+                            : File.GetLastWriteTime(file).Date;
+
+                        if (fileDate < cutoff)
+                        {
+                            File.Delete(file);
+                        }
+                    }
+                }
+            }
+            catch
+            {
+                // Protezione contro l'interruzione del processo POS in caso di errore I/O
+            }
         }
 
         public static void Info(string message)

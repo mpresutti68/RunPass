@@ -52,3 +52,9 @@ RunPass (`EnhancedCourseManagement`) is a `.NET Framework 4.7.2` class library e
   ```powershell
   (Get-Item obj\RunPass.dll).VersionInfo | Select-Object FileVersion, ProductVersion
   ```
+- **Release Packaging Note**:
+  When releasing (`rilascia versione`), do **not** copy all files from `obj\` (which includes 100+ Simphony/NuGet assemblies already present in Simphony's `EGateway\Handlers`). Copy **only** these 4 files to the destination folder:
+  - `obj\RunPass.dll`
+  - `obj\Newtonsoft.Json.dll`
+  - `obj\config.json`
+  - `C:\Micros\Simphony\WebServer\wwwroot\EGateway\Handlers\ExtensionApplications\RunPass\RunPassLogic.dll`

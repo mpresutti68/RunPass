@@ -1,0 +1,57 @@
+{
+    "Testmode": 0,
+    
+    "RTT_ID": "",
+    
+// **********    Configurazione EMC    *******************
+    "RvcCourseMng" : [],
+    "RvcMenu" : [],
+    
+    
+    "CambioCorsa": [
+        990900001, 990900002, 990900003, 990900004, 990900005,
+        990900006, 990900007, 990900008, 990900009, 990900010,
+        990900011, 990900012, 990900013, 990900014, 990900015,
+        990900016, 990900017
+    ],
+    
+     "TM_SendOrder": 0,
+	   "TM_SendOrderNoClose": 0,
+     "SubLevelNoPrice": 8,
+     
+     "Suite": [
+        900709100, 900709101, 900709102, 900709103, 900709104,
+        900709105, 900709106, 900709107, 900709108, 900709109,
+        900709110, 900709111, 900709112, 900709113, 900709114
+    ],
+    
+    "PrintClass": {
+        "101": 990900070
+        },
+    
+	  "PrintVoid": 0,
+    "VisualizzaMarciato": 0,
+    "Marciato": 990900061,   
+    "ChiudiContoDopoMarcia": 1,
+    "VerbosityDisplay" : 0,
+    "VerbosityLog": 3,
+    "DaysLog": 30,
+    
+// **********    Configurazione EMC    *******************
+    "CorsaIniziale": 1,
+    "CorsaLimite": 5,
+    "BloccaCorseChiuse": 1,
+    "AltreCorse": {
+        "15": "PreDessert" ,
+        "16": "Dessert",
+        "17": "PetitFour"
+    },
+    
+    "Lbl_Marcia": "SEGUE",
+    "LunghNomeArticoli" : 19,
+    "Riga_Intestazione_1" : 1,  // 0 Non Visibile, 1 Visibile
+    "Riga_Intestazione_2" : 1,  // 0 Non Visibile, 1 Visibile
+    "Riga_Intestazione_3" : 0   // 0 Non Visibile, 1 Visibile Sempre, 2 Visibile sole se 'A Seguire', 3 Visibile solo se 'Immediata'
+    
+    
+}

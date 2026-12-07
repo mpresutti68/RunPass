@@ -149,6 +149,7 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Properties\Resources.Designer.cs" />
     <Compile Include="Properties\Settings.Designer.cs" />
+    <Compile Include="RunPass_ExtMethod.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />
